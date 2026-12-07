@@ -1,5 +1,15 @@
 package org.dm.dao;
 
+import org.dm.model.Currency;
+import org.dm.util.ConnectionManager;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+
 public class CurrencyDao {
 
     public List<Currency> findAll(){
