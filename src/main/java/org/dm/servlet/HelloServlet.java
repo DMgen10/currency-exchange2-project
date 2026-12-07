@@ -16,7 +16,7 @@ public class HelloServlet extends HttpServlet {
         resp.setContentType("text/html; charset=UTF-8");
         resp.getWriter().println("<b>Мой первый сервлет</b>");
 
-        String sql = "SELECT COUNT(*) FROM currencies";
+        String sql = "SELECT id, code, full_name, sign FROM currencies";
         try(Connection connection = ConnectionManager.getConnection();
             PreparedStatement preparedStatement = connection.prepareStatement(sql);
             ResultSet resultSet = preparedStatement.executeQuery()){
