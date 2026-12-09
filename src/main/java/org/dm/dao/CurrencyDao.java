@@ -31,4 +31,32 @@ public class CurrencyDao {
         }
         return currencies;
     }
+
+    public Optional<Currency> findByCode(String code) {
+        String sql = "SELECT id, code, full_name, sign FROM currencies WHERE code = ?";
+
+        try (Connection connection = ConnectionManager.getConnection();
+             PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
+            preparedStatement.setString(1, code);
+
+            try (ResultSet resultSet = preparedStatement.executeQuery()) {
+                if (resultSet.next()) {
+                    return Optional.of(buildCurrency(resultSet));
+                }
+            }
+        } catch (SQLException exception) {
+            throw new RuntimeException(exception);
+        }
+
+        return Optional.empty();
+    }
+
+    private Currency buildCurrency(ResultSet resultSet) throws SQLException {
+        return new Currency(
+                resultSet.getInt("id"),
+                resultSet.getString("full_name"),
+                resultSet.getString("code"),
+                resultSet.getString("sign")
+        );
+    }
 }
